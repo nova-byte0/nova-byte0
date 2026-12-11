@@ -1,6 +1,6 @@
 # Nova Perry
 
-Software engineer in IND. I'm a Production Support Engineer in retail, where I write Python, SQL and PowerShell against the Dynamics 365 and Azure systems behind 1,600+ retail locations. I'm working toward a B.S. and M.S. in Software Engineering at WGU, concentrating in domain-driven design.
+Software engineer in IND. I'm a Production Support Engineer in retail, where I write Python, SQL and PowerShell against the Dynamics 365 and Azure systems behind 1,600+ locations. I'm working toward a B.S. and M.S. in Software Engineering at WGU, concentrating in domain-driven design.
 
 ## Projects
 
