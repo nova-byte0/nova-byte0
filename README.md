@@ -6,7 +6,6 @@ Software engineer in IND. I'm a Production Support Engineer in retail, where I w
 
 - **[bureau](https://github.com/nova-byte0/bureau)**: desktop notes app with wikilinks, backlinks, full-text search and read-only Google Calendar and Gmail. Electron, React, TypeScript.
 - **[runbook-hub](https://github.com/nova-byte0/runbook-hub)**: small knowledge base for operational runbooks with SQLite full-text search. Node.js, Express.
-- **D365 data import automation** (work, private): Azure Data Factory pipelines that drive the Dynamics 365 DMF REST API for weekly multi-company imports. Running in production.
 
 ## Skills
 
