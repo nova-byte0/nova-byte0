@@ -12,8 +12,3 @@ Software engineer in IND. I'm a Production Support Engineer in retail, where I w
 
 - **Languages:** Python, SQL (T-SQL), JavaScript/TypeScript, PowerShell, Java, C#
 - **Platforms:** Microsoft Azure, Azure Data Factory, Dynamics 365 F&O, Azure DevOps Pipelines, Docker, Git, Linux
-
-## Contact
-
-- LinkedIn: [nova-byte](https://www.linkedin.com/in/nova-byte)
-- Email: nxp.dev0@gmail.com
