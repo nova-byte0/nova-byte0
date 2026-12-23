@@ -1,0 +1,5 @@
+exit 1
+README.md needs <!-- birds:start --> and <!-- birds:end -->, in that order.
+
+<!-- birds:start -->
+No end comment.

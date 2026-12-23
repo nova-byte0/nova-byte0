@@ -1,0 +1,49 @@
+exit 0
+Now showing: A bird, B bird, C bird
+
+# Someone
+
+Text above the birds.
+
+<!-- birds:start -->
+<table>
+<tr>
+<td align="center" width="33%"><img src="birds/photos/A.jpg" width="240" alt="A bird"></td>
+<td align="center" width="33%"><img src="birds/photos/B.jpg" width="240" alt="B bird"></td>
+<td align="center" width="33%"><img src="birds/photos/C.jpg" width="240" alt="C bird"></td>
+</tr>
+<tr>
+<td align="center"><b>A bird</b><br><sub>Photo by <a href="https://example.com/A">A person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>B bird</b><br><sub>Photo by <a href="https://example.com/B">B person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>C bird</b><br><sub>Photo by <a href="https://example.com/C">C person</a>, CC BY 4.0</sub></td>
+</tr>
+</table>
+<!-- birds:end -->
+
+Text below the birds.
+
+==== next run ====
+exit 1
+Skipping bird 3 (C bird): C.jpg isn't in birds/photos
+Not enough birds, 2 of 3. README not changed.
+
+# Someone
+
+Text above the birds.
+
+<!-- birds:start -->
+<table>
+<tr>
+<td align="center" width="33%"><img src="birds/photos/A.jpg" width="240" alt="A bird"></td>
+<td align="center" width="33%"><img src="birds/photos/B.jpg" width="240" alt="B bird"></td>
+<td align="center" width="33%"><img src="birds/photos/C.jpg" width="240" alt="C bird"></td>
+</tr>
+<tr>
+<td align="center"><b>A bird</b><br><sub>Photo by <a href="https://example.com/A">A person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>B bird</b><br><sub>Photo by <a href="https://example.com/B">B person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>C bird</b><br><sub>Photo by <a href="https://example.com/C">C person</a>, CC BY 4.0</sub></td>
+</tr>
+</table>
+<!-- birds:end -->
+
+Text below the birds.

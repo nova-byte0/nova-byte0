@@ -1,0 +1,48 @@
+exit 0
+Added Test Bird, photo by Test Person, CC BY 4.0
+
+exit 0
+Added Tester's Bird, photo by Test Person, CC BY-SA 4.0
+
+exit 0
+Added Té "Quoted" Bird, photo by test_login, CC0 1.0
+
+exit 0
+Added Testus birdus, photo by Tést Person, CC BY 4.0
+
+==== birds.toml ====
+# The list
+
+[[bird]]
+species = "Test Bird"
+photo = "test-bird.jpg"
+photographer = "Test Person"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/1"
+
+[[bird]]
+species = "Tester's Bird"
+photo = "testers-bird.jpg"
+photographer = "Test Person"
+license = "CC BY-SA 4.0"
+source = "https://www.inaturalist.org/observations/2"
+
+[[bird]]
+species = "Té \"Quoted\" Bird"
+photo = "te-quoted-bird.jpg"
+photographer = "test_login"
+license = "CC0 1.0"
+source = "https://www.inaturalist.org/observations/3"
+
+[[bird]]
+species = "Testus birdus"
+photo = "testus-birdus.jpg"
+photographer = "Tést Person"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/4"
+
+==== photos ====
+te-quoted-bird.jpg: large photo 1
+test-bird.jpg: large photo 1
+testers-bird.jpg: large photo 2
+testus-birdus.jpg: large photo 1

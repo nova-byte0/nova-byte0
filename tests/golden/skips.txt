@@ -1,0 +1,60 @@
+exit 0
+Skipping bird 2 (no name): no species
+Skipping bird 3 (NoPhoto bird): no photo
+Skipping bird 4 (NoFile bird): NoFile.jpg isn't in birds/photos
+Skipping bird 5 (NoPhotographer bird): no photographer
+Skipping bird 6 (NoLicense bird): no license
+Skipping bird 7 (NoSource bird): no source
+Now showing: A bird, B bird, C bird
+
+# Someone
+
+Text above the birds.
+
+<!-- birds:start -->
+<table>
+<tr>
+<td align="center" width="33%"><img src="birds/photos/A.jpg" width="240" alt="A bird"></td>
+<td align="center" width="33%"><img src="birds/photos/B.jpg" width="240" alt="B bird"></td>
+<td align="center" width="33%"><img src="birds/photos/C.jpg" width="240" alt="C bird"></td>
+</tr>
+<tr>
+<td align="center"><b>A bird</b><br><sub>Photo by <a href="https://example.com/A">A person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>B bird</b><br><sub>Photo by <a href="https://example.com/B">B person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>C bird</b><br><sub>Photo by <a href="https://example.com/C">C person</a>, CC BY 4.0</sub></td>
+</tr>
+</table>
+<!-- birds:end -->
+
+Text below the birds.
+
+==== next run ====
+exit 0
+Skipping bird 2 (no name): no species
+Skipping bird 3 (NoPhoto bird): no photo
+Skipping bird 4 (NoFile bird): NoFile.jpg isn't in birds/photos
+Skipping bird 5 (NoPhotographer bird): no photographer
+Skipping bird 6 (NoLicense bird): no license
+Skipping bird 7 (NoSource bird): no source
+Now showing: D bird, A bird, B bird
+
+# Someone
+
+Text above the birds.
+
+<!-- birds:start -->
+<table>
+<tr>
+<td align="center" width="33%"><img src="birds/photos/D.jpg" width="240" alt="D bird"></td>
+<td align="center" width="33%"><img src="birds/photos/A.jpg" width="240" alt="A bird"></td>
+<td align="center" width="33%"><img src="birds/photos/B.jpg" width="240" alt="B bird"></td>
+</tr>
+<tr>
+<td align="center"><b>D bird</b><br><sub>Photo by <a href="https://example.com/D">D person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>A bird</b><br><sub>Photo by <a href="https://example.com/A">A person</a>, CC BY 4.0</sub></td>
+<td align="center"><b>B bird</b><br><sub>Photo by <a href="https://example.com/B">B person</a>, CC BY 4.0</sub></td>
+</tr>
+</table>
+<!-- birds:end -->
+
+Text below the birds.

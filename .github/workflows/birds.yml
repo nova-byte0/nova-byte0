@@ -1,0 +1,34 @@
+name: birds
+
+on:
+  schedule:
+    - cron: "17 14 * * 1"   # Mondays 14:17 UTC. GitHub gets backed up on the hour.
+  workflow_dispatch:        # Run workflow button
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m unittest discover -s tests -v
+
+  rotate:
+    needs: test
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 birds/rotate.py
+      - name: Commit if the README changed
+        run: |
+          git diff --quiet README.md && exit 0
+          git config user.name "Nova Perry"
+          git config user.email "299163513+nova-byte0@users.noreply.github.com"
+          git commit -m "Swap in this week's birds" README.md
+          git push

@@ -1,0 +1,42 @@
+exit 0
+Added Test Bird, photo by Test Person, CC BY 4.0
+
+exit 1
+Can't use that photo, the license is cc-by-nc
+
+exit 1
+Can't use that photo, the license is all rights reserved
+
+exit 1
+Nobody has identified that one yet
+
+exit 1
+Already have test-bird.jpg
+
+exit 1
+No photo 1. That one has 0.
+
+exit 1
+Nothing at https://www.inaturalist.org/observations/7
+
+exit 1
+No photo 2. That one has 1.
+
+exit 1
+No photo 0. That one has 1.
+
+exit 1
+Needs a link like https://www.inaturalist.org/observations/257775413
+
+==== birds.toml ====
+# The list
+
+[[bird]]
+species = "Test Bird"
+photo = "test-bird.jpg"
+photographer = "Test Person"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/1"
+
+==== photos ====
+test-bird.jpg: large photo 1

@@ -1,0 +1,199 @@
+# Birds for my README, 3 a week from the top.
+#
+# To add one from iNaturalist:
+#   python birds/add.py <link>
+#
+# From anywhere else:
+#   1. Put the photo in birds/photos (landscape looks best)
+#   2. Copy a block and fill in every field
+#
+# Blank field = bird gets skipped
+
+[[bird]]
+species = "Common Raven"
+photo = "common-raven.jpg"
+photographer = "cello caruso-turiello"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/257775413"
+
+[[bird]]
+species = "Lilac-breasted Roller"
+photo = "lilac-breasted-roller.jpg"
+photographer = "Tony Eales"
+license = "CC BY-SA 4.0"
+source = "https://www.inaturalist.org/observations/171954676"
+
+[[bird]]
+species = "Long-eared Owl"
+photo = "long-eared-owl.jpg"
+photographer = "Dean Hester"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/35819512"
+
+[[bird]]
+species = "Southern Malachite Sunbird"
+photo = "southern-malachite-sunbird.jpg"
+photographer = "Tony Rebelo"
+license = "CC BY-SA 4.0"
+source = "https://www.inaturalist.org/observations/77255172"
+
+[[bird]]
+species = "Harpy Eagle"
+photo = "harpy-eagle.jpg"
+photographer = "Sidnei Dantas"
+license = "CC BY-SA 4.0"
+source = "https://www.inaturalist.org/observations/93205945"
+
+[[bird]]
+species = "Blackburnian Warbler"
+photo = "blackburnian-warbler.jpg"
+photographer = "Matt Felperin"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/82430300"
+
+[[bird]]
+species = "Burrowing Owl"
+photo = "burrowing-owl.jpg"
+photographer = "Holger Braun"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/199747584"
+
+[[bird]]
+species = "Chatham Shag"
+photo = "chatham-shag.jpg"
+photographer = "Saryu Mae 前 朝琉"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/239617894"
+
+[[bird]]
+species = "Marvelous Spatuletail"
+photo = "marvelous-spatuletail.jpg"
+photographer = "Thibaud Aronson"
+license = "CC BY-SA 4.0"
+source = "https://www.inaturalist.org/observations/70546133"
+
+[[bird]]
+species = "New Zealand Sacred Kingfisher"
+photo = "new-zealand-sacred-kingfisher.jpg"
+photographer = "Jacqui Geux"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/28103314"
+
+[[bird]]
+species = "Roseate Spoonbill"
+photo = "roseate-spoonbill.jpg"
+photographer = "Jared Shorma"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/104079965"
+
+[[bird]]
+species = "Spotted Owlet"
+photo = "spotted-owlet.jpg"
+photographer = "Ananya Mondal"
+license = "CC BY-SA 4.0"
+source = "https://www.inaturalist.org/observations/56418896"
+
+[[bird]]
+species = "Anhinga"
+photo = "anhinga.jpg"
+photographer = "Eridan Xharahi"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/105814608"
+
+[[bird]]
+species = "Hoatzin"
+photo = "hoatzin.jpg"
+photographer = "Philipp Hoenle"
+license = "CC0 1.0"
+source = "https://www.inaturalist.org/observations/191380473"
+
+[[bird]]
+species = "Steller's Sea-Eagle"
+photo = "stellers-sea-eagle.jpg"
+photographer = "Matt Felperin"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/175859710"
+
+[[bird]]
+species = "Barnacle Goose"
+photo = "barnacle-goose.jpg"
+photographer = "Karen (with occasional help from Mike)"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/13357794"
+
+[[bird]]
+species = "Greater Roadrunner"
+photo = "greater-roadrunner.jpg"
+photographer = "Jonathan Eisen"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/238694891"
+
+[[bird]]
+species = "Osprey"
+photo = "osprey.jpg"
+photographer = "Alina Martin"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/144114174"
+
+[[bird]]
+species = "Ruby-throated Hummingbird"
+photo = "ruby-throated-hummingbird.jpg"
+photographer = "Blake Ross"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/139913607"
+
+[[bird]]
+species = "Black-billed Capercaillie"
+photo = "black-billed-capercaillie.jpg"
+photographer = "egorbirder"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/115837757"
+
+[[bird]]
+species = "Belted Kingfisher"
+photo = "belted-kingfisher.jpg"
+photographer = "Jonathan Eisen"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/39418726"
+
+[[bird]]
+species = "American Kestrel"
+photo = "american-kestrel.jpg"
+photographer = "Jonathan Eisen"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/47861021"
+
+[[bird]]
+species = "Anna's Hummingbird"
+photo = "annas-hummingbird.jpg"
+photographer = "John Powers"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/36843492"
+
+[[bird]]
+species = "White-tailed Kite"
+photo = "white-tailed-kite.jpg"
+photographer = "Jonathan Eisen"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/98947118"
+
+[[bird]]
+species = "Bare-throated Bellbird"
+photo = "bare-throated-bellbird.jpg"
+photographer = "Alessandher Piva"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/144591680"
+
+[[bird]]
+species = "Wallcreeper"
+photo = "wallcreeper.jpg"
+photographer = "Christoph Moning"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/57814718"
+
+[[bird]]
+species = "Kea"
+photo = "kea.jpg"
+photographer = "John Barkla"
+license = "CC BY 4.0"
+source = "https://www.inaturalist.org/observations/34230917"
