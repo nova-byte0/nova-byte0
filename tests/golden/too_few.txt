@@ -6,21 +6,18 @@ Now showing: A bird, B bird, C bird
 Text above the birds.
 
 <!-- birds:start -->
-<table>
-<tr>
-<td align="center" width="33%"><img src="birds/photos/A.jpg" width="240" alt="A bird"></td>
-<td align="center" width="33%"><img src="birds/photos/B.jpg" width="240" alt="B bird"></td>
-<td align="center" width="33%"><img src="birds/photos/C.jpg" width="240" alt="C bird"></td>
-</tr>
-<tr>
-<td align="center"><b>A bird</b><br><sub>Photo by <a href="https://example.com/A">A person</a>, CC BY 4.0</sub></td>
-<td align="center"><b>B bird</b><br><sub>Photo by <a href="https://example.com/B">B person</a>, CC BY 4.0</sub></td>
-<td align="center"><b>C bird</b><br><sub>Photo by <a href="https://example.com/C">C person</a>, CC BY 4.0</sub></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://example.com/A"><img src="birds/cards/A.svg" width="272" alt="A bird, photo by A person, CC BY 4.0"></a>
+<a href="https://example.com/B"><img src="birds/cards/B.svg" width="272" alt="B bird, photo by B person, CC BY 4.0"></a>
+<a href="https://example.com/C"><img src="birds/cards/C.svg" width="272" alt="C bird, photo by C person, CC BY 4.0"></a>
+</p>
 <!-- birds:end -->
 
 Text below the birds.
+
+A.svg: <svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" font-family="Inter, system-ui, Segoe UI, sans-serif"><clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath><g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/><image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,"/></g><rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/><text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">A bird</text><text x="18" y="226" font-size="13" fill="#a3a9b2">Photo by A person, CC BY 4.0</text></svg>
+B.svg: <svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" font-family="Inter, system-ui, Segoe UI, sans-serif"><clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath><g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/><image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,"/></g><rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/><text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">B bird</text><text x="18" y="226" font-size="13" fill="#a3a9b2">Photo by B person, CC BY 4.0</text></svg>
+C.svg: <svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" font-family="Inter, system-ui, Segoe UI, sans-serif"><clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath><g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/><image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,"/></g><rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/><text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">C bird</text><text x="18" y="226" font-size="13" fill="#a3a9b2">Photo by C person, CC BY 4.0</text></svg>
 
 ==== next run ====
 exit 1
@@ -32,18 +29,15 @@ Not enough birds, 2 of 3. README not changed.
 Text above the birds.
 
 <!-- birds:start -->
-<table>
-<tr>
-<td align="center" width="33%"><img src="birds/photos/A.jpg" width="240" alt="A bird"></td>
-<td align="center" width="33%"><img src="birds/photos/B.jpg" width="240" alt="B bird"></td>
-<td align="center" width="33%"><img src="birds/photos/C.jpg" width="240" alt="C bird"></td>
-</tr>
-<tr>
-<td align="center"><b>A bird</b><br><sub>Photo by <a href="https://example.com/A">A person</a>, CC BY 4.0</sub></td>
-<td align="center"><b>B bird</b><br><sub>Photo by <a href="https://example.com/B">B person</a>, CC BY 4.0</sub></td>
-<td align="center"><b>C bird</b><br><sub>Photo by <a href="https://example.com/C">C person</a>, CC BY 4.0</sub></td>
-</tr>
-</table>
+<p align="center">
+<a href="https://example.com/A"><img src="birds/cards/A.svg" width="272" alt="A bird, photo by A person, CC BY 4.0"></a>
+<a href="https://example.com/B"><img src="birds/cards/B.svg" width="272" alt="B bird, photo by B person, CC BY 4.0"></a>
+<a href="https://example.com/C"><img src="birds/cards/C.svg" width="272" alt="C bird, photo by C person, CC BY 4.0"></a>
+</p>
 <!-- birds:end -->
 
 Text below the birds.
+
+A.svg: <svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" font-family="Inter, system-ui, Segoe UI, sans-serif"><clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath><g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/><image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,"/></g><rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/><text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">A bird</text><text x="18" y="226" font-size="13" fill="#a3a9b2">Photo by A person, CC BY 4.0</text></svg>
+B.svg: <svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" font-family="Inter, system-ui, Segoe UI, sans-serif"><clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath><g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/><image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,"/></g><rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/><text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">B bird</text><text x="18" y="226" font-size="13" fill="#a3a9b2">Photo by B person, CC BY 4.0</text></svg>
+C.svg: <svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" font-family="Inter, system-ui, Segoe UI, sans-serif"><clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath><g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/><image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,"/></g><rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/><text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">C bird</text><text x="18" y="226" font-size="13" fill="#a3a9b2">Photo by C person, CC BY 4.0</text></svg>

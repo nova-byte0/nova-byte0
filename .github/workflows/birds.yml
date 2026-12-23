@@ -27,8 +27,9 @@ jobs:
       - run: python3 birds/rotate.py
       - name: Commit if the README changed
         run: |
-          git diff --quiet README.md && exit 0
+          git add README.md birds/cards
+          git diff --cached --quiet && exit 0
           git config user.name "Nova Perry"
           git config user.email "299163513+nova-byte0@users.noreply.github.com"
-          git commit -m "Swap in this week's birds" README.md
+          git commit -m "Swap in this week's birds"
           git push

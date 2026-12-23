@@ -57,12 +57,14 @@ class RotateTests(unittest.TestCase):
         (self.root / "birds/birds.toml").write_text("\n".join(lines), "utf-8")
 
     def run_week(self):
-        """Exit code, printed text and README in one string."""
+        """Exit code, printed text, README and cards in one string."""
         printed = io.StringIO()
         with contextlib.redirect_stdout(printed):
             code = rotate.main(self.root)
         readme = (self.root / "README.md").read_bytes().decode()
-        return f"exit {code}\n{printed.getvalue()}\n{readme}"
+        cards = "".join(f"{card.name}: {card.read_bytes().decode()}"
+                        for card in sorted((self.root / "birds/cards").glob("*.svg")))
+        return f"exit {code}\n{printed.getvalue()}\n{readme}\n{cards}"
 
     def check(self, name, *weeks):
         path = HERE / "golden" / f"{name}.txt"
