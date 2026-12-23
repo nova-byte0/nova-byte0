@@ -6,22 +6,22 @@ I'm moving into software engineering, and I'm working on my B.S. and M.S. at WGU
 
 ## Projects
 
-### [Swale](https://github.com/nova-byte0/Swale)
+### [Orca](https://github.com/nova-byte0/Orca)
 
 A suite of tools for building and checking D365 import files. It's my way of showing off all the hard work I put into the tools I built for work, without exposing company data or practices. The company is made up and so is the data.
 
 A weekly workbook is what inspired it. The mapping was repetitive, patterned work that seemed like it could be automated well without much risk or failure.
 
-<p><img src="assets/suite.svg" width="846" alt="Swale's tools: weekly updates, status transfers, barcode swaps, vendor images, active SKUs and undo."></p>
+<p><img src="assets/suite.svg" width="846" alt="Orca's tools: weekly updates, status transfers, barcode swaps, vendor images, active SKUs and undo."></p>
 
-I wanted the repo to look representative of how the actual coding went back and forth with Claude Code, so it has individual [PRs](https://github.com/nova-byte0/Swale/pulls?q=is%3Apr), [releases](https://github.com/nova-byte0/Swale/releases), versions and [issues](https://github.com/nova-byte0/Swale/issues?q=is%3Aissue).
+I wanted the repo to look representative of how the actual coding went back and forth with Claude Code, so it has individual [PRs](https://github.com/nova-byte0/Orca/pulls?q=is%3Apr), [releases](https://github.com/nova-byte0/Orca/releases), versions and [issues](https://github.com/nova-byte0/Orca/issues?q=is%3Aissue).
 
 <!-- releases:start -->
 | Release | What shipped | What changed after |
 | --- | --- | --- |
-| [v0.11](https://github.com/nova-byte0/Swale/releases/tag/v0.11.0)<br>**Barcode swap** | Barcode swap tab that builds the files to move a barcode to the right SKU<br>Safety check that reads the swap files back and blocks on any failure | [v0.11.1](https://github.com/nova-byte0/Swale/releases/tag/v0.11.1) A barcode can no longer scan at two sizes of one SKU |
-| [v0.10](https://github.com/nova-byte0/Swale/releases/tag/v0.10.0)<br>**Active SKUs** | Active SKUs tab that finds SKUs missing from the active list and builds the file for them |  |
-| [v0.9](https://github.com/nova-byte0/Swale/releases/tag/v0.9.0)<br>**Undo and verify** | Rollback snapshot of current values<br>On-hand baseline before a transfer |  |
+| [v0.11](https://github.com/nova-byte0/Orca/releases/tag/v0.11.0)<br>**Barcode swap** | Barcode swap tab that builds the files to move a barcode to the right SKU<br>Safety check that reads the swap files back and blocks on any failure | [v0.11.1](https://github.com/nova-byte0/Orca/releases/tag/v0.11.1) A barcode can no longer scan at two sizes of one SKU<br>[v0.11.2](https://github.com/nova-byte0/Orca/releases/tag/v0.11.2) Browse opens the file and folder pickers again |
+| [v0.10](https://github.com/nova-byte0/Orca/releases/tag/v0.10.0)<br>**Active SKUs** | Active SKUs tab that finds SKUs missing from the active list and builds the file for them |  |
+| [v0.9](https://github.com/nova-byte0/Orca/releases/tag/v0.9.0)<br>**Undo and verify** | Rollback snapshot of current values<br>On-hand baseline before a transfer |  |
 
 <!-- releases:end -->
 
@@ -55,6 +55,6 @@ I use AI as a tool. It should not replace human orchestration or decision making
 
 - **The design comes first.** Claude and I go back and forth until we have a full FDD, broken into smaller blocks with clear acceptance gates. I think it helps avoid slop and spaghetti code.
 - **I test it myself.** I pull each PR to my local PC and test it in a sandbox against known good inputs and outputs for each job the code touches.
-- **Sometimes we both miss something.** There's a D365 job that posts without an error even if you run it backwards, and we didn't protect against that early enough. We went back and hardened the code together, and now [Swale writes out the exact settings](https://github.com/nova-byte0/Swale/blob/main/src/jobs/transfers/status_change.py) before you run it.
+- **Sometimes we both miss something.** There's a D365 job that posts without an error even if you run it backwards, and we didn't protect against that early enough. We went back and hardened the code together, and now [Orca writes out the exact settings](https://github.com/nova-byte0/Orca/blob/main/src/jobs/transfers/status_change.py) before you run it.
 
 <sub>[LinkedIn](https://www.linkedin.com/in/nova-byte)</sub>

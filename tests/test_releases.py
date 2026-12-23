@@ -55,13 +55,13 @@ CHANGELOG = """# Changelog
 class ReleaseTable(unittest.TestCase):
     def run_it(self, changelog=CHANGELOG, readme="top\n<!-- releases:start -->old<!-- releases:end -->\nbottom\n"):
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
-            root, swale = Path(folder) / "root", Path(folder) / "swale"
-            (swale / "docs/sprints").mkdir(parents=True)
+            root, orca = Path(folder) / "root", Path(folder) / "orca"
+            (orca / "docs/sprints").mkdir(parents=True)
             root.mkdir()
-            (swale / "docs/sprints/v0.10-ten.md").write_text("---\nrelease: v0.10\n---\n\n# v0.10 Ten things\n")
-            (swale / "CHANGELOG.md").write_text(changelog)
+            (orca / "docs/sprints/v0.10-ten.md").write_text("---\nrelease: v0.10\n---\n\n# v0.10 Ten things\n")
+            (orca / "CHANGELOG.md").write_text(changelog)
             (root / "README.md").write_text(readme)
-            code = update.main(swale, root)
+            code = update.main(orca, root)
             return code, (root / "README.md").read_text()
 
     def test_table(self):
