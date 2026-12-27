@@ -44,8 +44,9 @@ SLOTS = [(126, 1224, -2.5, GOLD), (354, 1218, 1.5, CORAL), (582, 1226, -1.5, LIL
 PIECES = {"top": (0, 0, 846, 496), "project": (0, 496, 732, 90), "project-side": (732, 496, 114, 90),
           "skills": (0, 586, 846, 510), "birds-left": (0, BIRD_TOP, 126, 250),
           **{f"slot-{n}": (x, BIRD_TOP, 228, 250) for n, (x, *_) in enumerate(SLOTS, 1)},
-          "birds-right": (810, BIRD_TOP, 36, 250), "ai": (0, 1346, 846, 984),
-          "linkedin": (0, 2330, 360, 40), "linkedin-side": (360, 2330, 486, 40), "mountain": (0, 2370, 846, 190)}
+          "birds-right": (810, BIRD_TOP, 36, 250), "ai": (0, 1346, 846, 970),
+          # GitHub's lines are at least 24px tall, so a shorter row would leave a gap under it on a phone
+          "linkedin": (0, 2316, 360, 68), "linkedin-side": (360, 2316, 486, 68), "mountain": (0, 2384, 846, 176)}
 
 
 def height(x, y):
