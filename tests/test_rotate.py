@@ -46,9 +46,9 @@ class RotateTests(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         (self.root / "birds/photos").mkdir(parents=True)
         (self.root / "README.md").write_bytes(README.encode())
-        (self.root / "assets/trail").mkdir(parents=True)
+        (self.root / "assets").mkdir()
         for slot in (1, 2, 3):
-            (self.root / f"assets/trail/slot-{slot}.svg").write_text(f"<svg>slot {slot}<!-- card --></svg>\n")
+            (self.root / f"assets/card-{slot}.svg").write_text(f"<svg>card {slot}<!-- photo --><!-- text --></svg>\n")
 
     def birds(self, *birds, missing=()):
         """Writes the list and the photos, minus the missing ones."""
@@ -95,20 +95,26 @@ class RotateTests(unittest.TestCase):
         (self.root / "birds/photos/C.jpg").unlink()
         self.check("too_few", first, self.run_week())
 
-    def test_missing_slot_leaves_everything_alone_and_fails(self):
+    def test_missing_card_leaves_everything_alone_and_fails(self):
         self.birds(bird("A"), bird("B"), bird("C"), bird("D"))
         self.run_week()
-        slot = self.root / "assets/trail/slot-2.svg"
+        frame = self.root / "assets/card-2.svg"
         files = [self.root / "README.md", *(self.root / "birds/cards").iterdir()]
         before = [file.read_bytes() for file in files]
-        for change, why in [(lambda: slot.write_text("<svg></svg>"), "slot-2.svg has no <!-- card -->"),
-                            (slot.unlink, "slot-2.svg isn't in assets/trail")]:
+        for change, why in [(lambda: frame.write_text("<svg><!-- text --></svg>"), "card-2.svg has no <!-- photo -->"),
+                            (lambda: frame.write_text("<svg><!-- photo --></svg>"), "card-2.svg has no <!-- text -->"),
+                            (frame.unlink, "card-2.svg isn't in assets")]:
             change()
             result = self.run_week()
             self.assertTrue(result.startswith("exit 1\n"))
             self.assertIn(why, result)
             self.assertEqual(files[1:], list((self.root / "birds/cards").iterdir()))
             self.assertEqual(before, [file.read_bytes() for file in files])
+
+    def test_long_names_and_credits(self):
+        self.birds(bird("A", photographer="Someone with a name too long for a single line"),
+                   bird("B", species="A name with over 24 letters"), bird("C"))
+        self.check("long_text", self.run_week())
 
     def test_keeps_its_place_when_the_list_changes(self):
         self.birds(bird("A"), bird("B"), bird("C"), bird("D"), bird("E"))
