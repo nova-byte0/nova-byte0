@@ -1,4 +1,4 @@
-"""Draws the blocks on the profile: project, skills, workflow, and the frames for the bird cards.
+"""Draws the blocks on the profile: project, toolkit, steps, and the frames for the bird cards.
 
     python art/draw.py assets
 
@@ -18,7 +18,7 @@ FADE = ("#f7d774", "#ff9a8b", "#c8a2f5")    # gold, coral, lilac
 START, END = 480, 2620    # x + y on the page where the fade starts and ends
 
 # Left and top of each block on the page, in pixels, with the page 846 wide
-PLACES = {"project": (0, 386), "skills": (0, 644), "workflow": (0, 1480),
+PLACES = {"project": (0, 386), "toolkit": (0, 644), "steps": (0, 1480),
           "card-1": (6, 1051), "card-2": (285, 1051), "card-3": (564, 1051)}
 
 WIDTH = 846
@@ -117,7 +117,7 @@ def project():
     return block("project", 184, 300, [(20, 25, 520, 135)], art)
 
 
-def skills():
+def toolkit():
     art = trail("M700 -10C700 50 784 60 784 144S716 240 716 306")
     for row, (name, use) in enumerate([("Python", "The script behind the birds below"),
                                        ("SQL", "T-SQL lookups that check data before it's imported"),
@@ -129,10 +129,10 @@ def skills():
                                           ("Shipping it", "Azure, Docker, Linux, Azure DevOps Pipelines, Git"),
                                           ("Also writing", "JavaScript, TypeScript, Java")]):
         art += text(40, 202 + row * 30, label, 15, fill=SOFT) + text(220, 202 + row * 30, tools, 16, fill=TEXT)
-    return block("skills", 296, 560, [(20, 20, 650, 256)], art)
+    return block("toolkit", 296, 560, [(20, 20, 650, 256)], art)
 
 
-def workflow():
+def steps():
     art = trail("M-10 150C10 150 20 84 83 84H763C826 84 836 30 856 30")
     art += (f'<path d="M621 69C599 46 521 46 499 67" fill="none" stroke="{SOFT}" stroke-width="1.5" '
             f'stroke-dasharray="5 4"/><path d="M495 72l1 -11l8 6Z" fill="{SOFT}"/>')
@@ -146,7 +146,7 @@ def workflow():
         art += f'<circle cx="{x}" cy="84" r="8" fill="{fill}" stroke="{edge}" stroke-width="3"/>'
         art += text(x, 120, step, 17, 600, TEXT, "middle")
         art += text(x, 143, one, 13.5, anchor="middle") + text(x, 162, two, 13.5, anchor="middle")
-    return block("workflow", 196, 1500, [(20, 104, 806, 70), (490, 24, 140, 40)], art)
+    return block("steps", 196, 1500, [(20, 104, 806, 70), (490, 24, 140, 40)], art)
 
 
 def card(slot):
@@ -168,7 +168,7 @@ def card(slot):
 
 
 def main(folder):
-    drawings = {"project": project(), "skills": skills(), "workflow": workflow(),
+    drawings = {"project": project(), "toolkit": toolkit(), "steps": steps(),
                 **{f"card-{slot}": card(slot) for slot in (1, 2, 3)}}
     for name, svg in drawings.items():
         (Path(folder) / f"{name}.svg").write_text(svg, "utf-8", newline="\n")

@@ -79,7 +79,7 @@ def card(bird: dict, slot: int, root: Path) -> str:
 
 
 def card_name(photo: str) -> str:
-    return Path(photo).stem + ".svg"
+    return Path(photo).stem + "-card.svg"
 
 
 def block(birds: list[dict]) -> str:
