@@ -197,3 +197,38 @@ photo = "kea.jpg"
 photographer = "John Barkla"
 license = "CC BY 4.0"
 source = "https://www.inaturalist.org/observations/34230917"
+
+[[bird]]
+species = "Bald Eagle"
+photo = "bald-eagle.jpg"
+photographer = "Nova Perry"
+license = "all rights reserved"
+source = "https://github.com/nova-byte0/nova-byte0/blob/main/birds/photos/bald-eagle.jpg"
+
+[[bird]]
+species = "Northern Cardinal"
+photo = "northern-cardinal.jpg"
+photographer = "Nova Perry"
+license = "all rights reserved"
+source = "https://github.com/nova-byte0/nova-byte0/blob/main/birds/photos/northern-cardinal.jpg"
+
+[[bird]]
+species = "Blue Jay"
+photo = "blue-jay.jpg"
+photographer = "Nova Perry"
+license = "all rights reserved"
+source = "https://github.com/nova-byte0/nova-byte0/blob/main/birds/photos/blue-jay.jpg"
+
+[[bird]]
+species = "Red-bellied Woodpecker"
+photo = "red-bellied-woodpecker.jpg"
+photographer = "Nova Perry"
+license = "all rights reserved"
+source = "https://github.com/nova-byte0/nova-byte0/blob/main/birds/photos/red-bellied-woodpecker.jpg"
+
+[[bird]]
+species = "Northern Cardinal"
+photo = "northern-cardinal-2.jpg"
+photographer = "Nova Perry"
+license = "all rights reserved"
+source = "https://github.com/nova-byte0/nova-byte0/blob/main/birds/photos/northern-cardinal-2.jpg"
