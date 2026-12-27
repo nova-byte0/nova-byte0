@@ -2,4 +2,4 @@
 tests/golden/** -text
 
 # Same here, the tests redraw these and compare
-assets/trail/** -text
+assets/*.svg -text

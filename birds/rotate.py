@@ -19,9 +19,8 @@ START, END = "<!-- birds:start -->", "<!-- birds:end -->"
 FIELDS = ("species", "photo", "photographer", "license", "source")
 PHOTOS = "birds/photos"
 CARDS = "birds/cards"
-SLOTS = "assets/trail"
-SPOT = "<!-- card -->"    # where the card goes in a slot image
-PINNED = [(240, 1224, -2.5, "#f7d774"), (468, 1218, 1.5, "#ff9a8b"), (696, 1226, -1.5, "#c8a2f5")]    # x, y, tilt, pin
+FRAMES = "assets/card-{}.svg"    # empty cards, drawn by art/draw.py
+PHOTO_MARK, TEXT_MARK = "<!-- photo -->", "<!-- text -->"
 SHOW = 3
 
 
@@ -43,41 +42,40 @@ def next_birds(birds: list[dict], ready: list[dict], shown: list[str]) -> list[d
     return [bird for bird in in_order if bird in ready][:SHOW]
 
 
-def slot_file(slot: int, root: Path) -> Path:
-    return root / SLOTS / f"slot-{slot}.svg"
-
-
-def slot_problem(slot: int, root: Path) -> str:
-    """What's missing from the slot image. Blank = good to go."""
-    file = slot_file(slot, root)
-    if not file.is_file():
-        return f"{file.name} isn't in {SLOTS}"
-    if SPOT not in file.read_text("utf-8"):
-        return f"{SLOTS}/{file.name} has no {SPOT}"
+def frame_problem(root: Path) -> str:
+    """What's missing from the empty cards. Blank = good to go."""
+    for slot in range(1, SHOW + 1):
+        frame = root / FRAMES.format(slot)
+        if not frame.is_file():
+            return f"{frame.name} isn't in assets"
+        for mark in (PHOTO_MARK, TEXT_MARK):
+            if mark not in frame.read_text("utf-8"):
+                return f"{frame.name} has no {mark}"
     return ""
 
 
 def card(bird: dict, slot: int, root: Path) -> str:
-    """The photo, cropped to 3:2, with the name and credit under it, pinned to its piece of the trail map."""
+    """Puts the photo, name and credit in an empty card. Slot is 1 to 3, left to right."""
     photo = root / PHOTOS / bird["photo"]
     kind = mimetypes.guess_type(photo.name)[0] or "image/jpeg"
     data = base64.b64encode(photo.read_bytes()).decode()
+    image = (f'<image x="4" width="268" height="224" preserveAspectRatio="xMidYMid slice" '
+             f'href="data:{kind};base64,{data}"/>')
+
     license_ = bird["license"].replace(" ", "\u00a0")    # so it never splits across lines
-    credit = wrap(f"Photo by {bird['photographer']}, {license_}", 38)
-    lines = "".join(f'<text x="18" y="{226 + 17 * row}" font-size="13" fill="#a3a9b2">{escape(line)}</text>'
-                    for row, line in enumerate(credit))
-    x, y, tilt, pin = PINNED[slot - 1]
-    drawn = (f'<g transform="translate({x} {y}) rotate({tilt})">'
-             f'<svg x="-107" y="-103" width="214" height="205" viewBox="0 0 272 260" '
-             f'font-family="Inter, system-ui, Segoe UI, sans-serif">'
-             f'<clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath>'
-             f'<g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/>'
-             f'<image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" '
-             f'href="data:{kind};base64,{data}"/></g>'
-             f'<rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/>'
-             f'<text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">{escape(bird["species"])}</text>'
-             f'{lines}</svg><circle cy="-101" r="7" fill="{pin}" stroke="#111215" stroke-width="2"/></g>')
-    return slot_file(slot, root).read_text("utf-8").replace(SPOT, drawn)
+    credit = wrap(f"Photo by {bird['photographer']}, {license_}", 43)
+    name_y, credit_y = (241, 260) if len(credit) == 1 else (239, 254)
+    name_size = 16 if len(bird["species"]) <= 24 else 14
+    # Dark outline, so the lines behind don't run through the letters
+    outline = 'stroke="#111215" stroke-width="5" stroke-linejoin="round" paint-order="stroke"'
+    words = (f'<text x="18" y="{name_y}" font-size="{name_size}" font-weight="600" fill="url(#fade)" '
+             f'{outline}>{escape(bird["species"])}</text>')
+    for row, line in enumerate(credit):
+        words += (f'<text x="18" y="{credit_y + 14 * row}" font-size="12" fill="#a3a9b2" '
+                  f'{outline}>{escape(line)}</text>')
+
+    frame = (root / FRAMES.format(slot)).read_text("utf-8")
+    return frame.replace(PHOTO_MARK, image).replace(TEXT_MARK, words)
 
 
 def card_name(photo: str) -> str:
@@ -85,13 +83,13 @@ def card_name(photo: str) -> str:
 
 
 def block(birds: list[dict]) -> str:
-    # No spaces or line breaks between them, or the row wraps
+    # Fixed width, so they stack on a phone instead of shrinking.
     cards = []
     for bird in birds:
         alt = escape(f"{bird['species']}, photo by {bird['photographer']}, {bird['license']}")
-        cards.append(f'<a href="{escape(bird["source"])}"><img align="top" src="{CARDS}/{quote(card_name(bird["photo"]))}" '
-                     f'width="26.9503%" alt="{alt}"></a>')
-    return "".join(cards)
+        cards.append(f'<a href="{escape(bird["source"])}"><img src="{CARDS}/{quote(card_name(bird["photo"]))}" '
+                     f'width="276" alt="{alt}"></a>')
+    return "\n".join(["", '<p align="center">', *cards, "</p>", ""])
 
 
 def main(root: Path = ROOT) -> int:
@@ -113,9 +111,8 @@ def main(root: Path = ROOT) -> int:
         print(f"Not enough birds, {len(ready)} of {SHOW}. README not changed.")
         return 1
 
-    missing = [why for slot in range(1, SHOW + 1) if (why := slot_problem(slot, root))]
-    if missing:
-        print("\n".join([*missing, "README not changed."]))
+    if why := frame_problem(root):
+        print(f"Can't draw the cards, {why}. README not changed.")
         return 1
 
     shown = [unquote(name) for name in re.findall(rf'src="{CARDS}/([^"]+)"', old)]
