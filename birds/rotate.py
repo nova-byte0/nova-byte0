@@ -19,6 +19,9 @@ START, END = "<!-- birds:start -->", "<!-- birds:end -->"
 FIELDS = ("species", "photo", "photographer", "license", "source")
 PHOTOS = "birds/photos"
 CARDS = "birds/cards"
+SLOTS = "assets/trail"
+SPOT = "<!-- card -->"    # where the card goes in a slot image
+PINNED = [(240, 1224, -2.5, "#f7d774"), (468, 1218, 1.5, "#ff9a8b"), (696, 1226, -1.5, "#c8a2f5")]    # x, y, tilt, pin
 SHOW = 3
 
 
@@ -40,8 +43,22 @@ def next_birds(birds: list[dict], ready: list[dict], shown: list[str]) -> list[d
     return [bird for bird in in_order if bird in ready][:SHOW]
 
 
-def card(bird: dict, root: Path) -> str:
-    """The photo, cropped to 3:2, with the name and credit under it. All cards come out the same size."""
+def slot_file(slot: int, root: Path) -> Path:
+    return root / SLOTS / f"slot-{slot}.svg"
+
+
+def slot_problem(slot: int, root: Path) -> str:
+    """What's missing from the slot image. Blank = good to go."""
+    file = slot_file(slot, root)
+    if not file.is_file():
+        return f"{file.name} isn't in {SLOTS}"
+    if SPOT not in file.read_text("utf-8"):
+        return f"{SLOTS}/{file.name} has no {SPOT}"
+    return ""
+
+
+def card(bird: dict, slot: int, root: Path) -> str:
+    """The photo, cropped to 3:2, with the name and credit under it, pinned to its piece of the trail map."""
     photo = root / PHOTOS / bird["photo"]
     kind = mimetypes.guess_type(photo.name)[0] or "image/jpeg"
     data = base64.b64encode(photo.read_bytes()).decode()
@@ -49,16 +66,18 @@ def card(bird: dict, root: Path) -> str:
     credit = wrap(f"Photo by {bird['photographer']}, {license_}", 38)
     lines = "".join(f'<text x="18" y="{226 + 17 * row}" font-size="13" fill="#a3a9b2">{escape(line)}</text>'
                     for row, line in enumerate(credit))
-    # The 4px on each side is the gap between cards
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="272" height="260" viewBox="0 0 272 260" '
-            f'font-family="Inter, system-ui, Segoe UI, sans-serif">'
-            f'<clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath>'
-            f'<g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/>'
-            f'<image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" '
-            f'href="data:{kind};base64,{data}"/></g>'
-            f'<rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/>'
-            f'<text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">{escape(bird["species"])}</text>'
-            f'{lines}</svg>\n')
+    x, y, tilt, pin = PINNED[slot - 1]
+    drawn = (f'<g transform="translate({x} {y}) rotate({tilt})">'
+             f'<svg x="-107" y="-103" width="214" height="205" viewBox="0 0 272 260" '
+             f'font-family="Inter, system-ui, Segoe UI, sans-serif">'
+             f'<clipPath id="c"><rect x="4" width="264" height="256" rx="6"/></clipPath>'
+             f'<g clip-path="url(#c)"><rect x="4" width="264" height="256" fill="#1a1c21"/>'
+             f'<image x="4" width="264" height="176" preserveAspectRatio="xMidYMid slice" '
+             f'href="data:{kind};base64,{data}"/></g>'
+             f'<rect x="4.5" y="0.5" width="263" height="255" rx="6" fill="none" stroke="#2c2f36"/>'
+             f'<text x="18" y="204" font-size="16" font-weight="600" fill="#e8eaed">{escape(bird["species"])}</text>'
+             f'{lines}</svg><circle cy="-101" r="7" fill="{pin}" stroke="#111215" stroke-width="2"/></g>')
+    return slot_file(slot, root).read_text("utf-8").replace(SPOT, drawn)
 
 
 def card_name(photo: str) -> str:
@@ -66,13 +85,13 @@ def card_name(photo: str) -> str:
 
 
 def block(birds: list[dict]) -> str:
-    # Fixed width, so they stack on a phone instead of shrinking.
+    # No spaces or line breaks between them, or the row wraps
     cards = []
     for bird in birds:
         alt = escape(f"{bird['species']}, photo by {bird['photographer']}, {bird['license']}")
-        cards.append(f'<a href="{escape(bird["source"])}"><img src="{CARDS}/{quote(card_name(bird["photo"]))}" '
-                     f'width="272" alt="{alt}"></a>')
-    return "\n".join(["", '<p align="center">', *cards, "</p>", ""])
+        cards.append(f'<a href="{escape(bird["source"])}"><img align="top" src="{CARDS}/{quote(card_name(bird["photo"]))}" '
+                     f'width="26.9503%" alt="{alt}"></a>')
+    return "".join(cards)
 
 
 def main(root: Path = ROOT) -> int:
@@ -94,14 +113,19 @@ def main(root: Path = ROOT) -> int:
         print(f"Not enough birds, {len(ready)} of {SHOW}. README not changed.")
         return 1
 
+    missing = [why for slot in range(1, SHOW + 1) if (why := slot_problem(slot, root))]
+    if missing:
+        print("\n".join([*missing, "README not changed."]))
+        return 1
+
     shown = [unquote(name) for name in re.findall(rf'src="{CARDS}/([^"]+)"', old)]
     picked = next_birds(birds, ready, shown)
     folder = root / CARDS
     folder.mkdir(exist_ok=True)
     for last_week in folder.glob("*.svg"):
         last_week.unlink()
-    for bird in picked:
-        (folder / card_name(bird["photo"])).write_bytes(card(bird, root).encode("utf-8"))
+    for slot, bird in enumerate(picked, 1):
+        (folder / card_name(bird["photo"])).write_bytes(card(bird, slot, root).encode("utf-8"))
     readme.write_bytes((before + start + block(picked) + end + after).encode("utf-8"))
     print("Now showing: " + ", ".join(bird["species"] for bird in picked))
     return 0
