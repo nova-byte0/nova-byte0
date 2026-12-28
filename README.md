@@ -18,9 +18,9 @@ I love way too many birds to pick a favorite, so three new ones show up here eve
 
 <!-- birds:start -->
 <p align="center">
-<a href="https://www.inaturalist.org/observations/257775413"><img src="birds/cards/common-raven-card.svg" width="276" alt="Common Raven, photo by cello caruso-turiello, CC BY 4.0"></a>
-<a href="https://www.inaturalist.org/observations/171954676"><img src="birds/cards/lilac-breasted-roller-card.svg" width="276" alt="Lilac-breasted Roller, photo by Tony Eales, CC BY-SA 4.0"></a>
-<a href="https://www.inaturalist.org/observations/35819512"><img src="birds/cards/long-eared-owl-card.svg" width="276" alt="Long-eared Owl, photo by Dean Hester, CC BY 4.0"></a>
+<a href="https://www.inaturalist.org/observations/77255172"><img src="birds/cards/southern-malachite-sunbird-card.svg" width="276" alt="Southern Malachite Sunbird, photo by Tony Rebelo, CC BY-SA 4.0"></a>
+<a href="https://www.inaturalist.org/observations/93205945"><img src="birds/cards/harpy-eagle-card.svg" width="276" alt="Harpy Eagle, photo by Sidnei Dantas, CC BY-SA 4.0"></a>
+<a href="https://www.inaturalist.org/observations/82430300"><img src="birds/cards/blackburnian-warbler-card.svg" width="276" alt="Blackburnian Warbler, photo by Matt Felperin, CC BY 4.0"></a>
 </p>
 <!-- birds:end -->
 
